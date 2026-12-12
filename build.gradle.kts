@@ -88,12 +88,16 @@ subprojects {
         dependsOn("dokkaGenerateHtml")
     }
 
-    tasks.withType<ShadowJar> {
+    tasks.named<ShadowJar>("shadowJar") {
         archiveClassifier = ""
     }
 
     tasks.named<Jar>("jar") {
         archiveClassifier = "original"
+    }
+
+    tasks.named("build") {
+        dependsOn(tasks.named("shadowJar"))
     }
 
     publishing {
