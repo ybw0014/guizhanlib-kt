@@ -59,7 +59,7 @@ open class RebarItemBuilder(protected val registry: RebarItemRegistry) {
 
         // Use custom register if provided, otherwise default
         register?.invoke(builtStack)
-            ?: RebarItem.register(clazz.java, builtStack, null)
+            ?: RebarItem.register(clazz.java, builtStack)
 
         postRegister?.invoke(builtStack)
         return builtStack

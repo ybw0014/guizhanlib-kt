@@ -48,7 +48,7 @@ open class RebarWeaponBuilder(registry: RebarItemRegistry) : RebarItemBuilder(re
         val builtStack = builder.build()
 
         register?.invoke(builtStack)
-            ?: RebarItem.register(clazz.java, builtStack, null)
+            ?: RebarItem.register(clazz.java, builtStack)
 
         postRegister?.invoke(builtStack)
         return builtStack

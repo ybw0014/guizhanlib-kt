@@ -23,6 +23,6 @@ open class RebarBlockBuilder(protected val registry: RebarItemRegistry) {
      * @param blockClass The block class to register
      */
     open fun <B : RebarBlock> build(blockClass: KClass<B>) {
-        RebarBlock.register(key, material, blockClass.java)
+        RebarBlock.register(blockClass.java, material, key)
     }
 }

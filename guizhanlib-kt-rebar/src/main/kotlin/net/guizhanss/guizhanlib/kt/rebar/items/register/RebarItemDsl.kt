@@ -19,7 +19,7 @@ import kotlin.reflect.full.isSubclassOf
  *
  * Usage:
  * ```kotlin
- * class MyRegistry(addon: RebarAddon) : ItemRegistry(addon) {
+ * class MyRegistry(addon: RebarAddon) : RebarItemRegistry(addon) {
  *     val MY_ITEM by item<MyItem> {
  *         key = addon.key("my_item")
  *         material = Material.DIAMOND
@@ -60,7 +60,7 @@ inline fun <reified I : RebarItem> RebarItemRegistry.item(
  *
  * Usage:
  * ```kotlin
- * class MyRegistry(addon: RebarAddon) : ItemRegistry(addon) {
+ * class MyRegistry(addon: RebarAddon) : RebarItemRegistry(addon) {
  *     val TECHNICAL_BLOCK by blockOnly<TechnicalBlock> {
  *         key = addon.key("technical_block")
  *         material = Material.STONE
@@ -91,7 +91,7 @@ inline fun <reified B : RebarBlock> RebarItemRegistry.blockOnly(
  *
  * Usage:
  * ```kotlin
- * class MyRegistry(addon: RebarAddon) : ItemRegistry(addon) {
+ * class MyRegistry(addon: RebarAddon) : RebarItemRegistry(addon) {
  *     val MY_BLOCK by block<MyBlock> {
  *         key = addon.key("my_block")
  *         material = Material.AMETHYST_BLOCK
@@ -135,7 +135,7 @@ inline fun <reified B : RebarBlock> RebarItemRegistry.block(
         ?: error("${B::class.simpleName} must have a nested RebarItem class named 'Item'")
 
     val stack = itemBuilder.build(itemClass) { builtStack ->
-        RebarItem.register(itemClass.java, builtStack, itemBuilder.key)
+        RebarItem.register(itemClass.java, builtStack).withBlock(itemBuilder.key)
     }
 
     B::class.companionObjectInstance
@@ -153,7 +153,7 @@ inline fun <reified B : RebarBlock> RebarItemRegistry.block(
  *
  * Usage:
  * ```kotlin
- * class MyRegistry(addon: RebarAddon) : ItemRegistry(addon) {
+ * class MyRegistry(addon: RebarAddon) : RebarItemRegistry(addon) {
  *     val MY_WEAPON by weapon<MyWeapon> {
  *         key = addon.key("my_weapon")
  *         material = Material.DIAMOND_SWORD

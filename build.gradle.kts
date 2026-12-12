@@ -77,12 +77,12 @@ subprojects {
         useJUnitPlatform()
     }
 
-    val sourcesJar by tasks.creating(Jar::class) {
+    val sourcesJar by tasks.registering(Jar::class) {
         archiveClassifier.set("sources")
         from(sourceSets["main"].allSource)
     }
 
-    val javadocJar by tasks.creating(Jar::class) {
+    val javadocJar by tasks.registering(Jar::class) {
         archiveClassifier.set("javadoc")
         from(tasks.named("dokkaGenerateHtml"))
         dependsOn("dokkaGenerateHtml")
